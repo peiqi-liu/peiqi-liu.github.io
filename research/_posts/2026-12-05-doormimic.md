@@ -2,6 +2,7 @@
 layout: research
 date: 2026-12-05 00:00:00 -0500
 title: "DoorMimic: Sim-to-Real Door Opening and Traversal with Generated Reference Motions"
+authors: "Peiqi Liu, Jason Jingzhou Liu, Jiahui Yang, Deepak Pathak"
 venue: "Under Submission"
 show_card: true
 card_id: door3-title
