@@ -29,7 +29,7 @@
         {% elsif research.paper_url %}
         <a href="{{ research.paper_url }}">{{ research.title }}</a>
         {% else %}
-        {{ research.title }}
+        <span class="text-blue">{{ research.title }}</span>
         {% endif %}
       </h1>
     </div>

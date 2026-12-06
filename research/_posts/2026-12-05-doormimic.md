@@ -2,6 +2,7 @@
 layout: research
 date: 2026-12-05 00:00:00 -0500
 title: "DoorMimic: Sim-to-Real Door Opening and Traversal with Generated Reference Motions"
+venue: "Under Submission"
 show_card: true
 card_id: door3-title
 local_video: /assets/videos/door3-3-2.mp4
