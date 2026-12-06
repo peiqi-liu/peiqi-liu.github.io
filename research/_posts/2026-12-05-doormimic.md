@@ -8,7 +8,6 @@ show_card: true
 card_id: door3-title
 local_video: /assets/videos/door3-3-2.mp4
 video_poster: /assets/videos/door3-3-2.jpg
-play_on_expand: true
 link_placeholders: true
 ---
 

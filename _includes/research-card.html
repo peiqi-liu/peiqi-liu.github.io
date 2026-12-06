@@ -10,7 +10,7 @@
     {% endif %}
     {% if research.local_video %}
     <div>
-      <video muted loop playsinline width="100%" {% if research.play_on_expand %}data-play-on-expand preload="none" poster="{{ research.video_poster | relative_url }}"{% else %}autoplay{% endif %}>
+      <video muted autoplay loop playsinline width="100%" {% if research.video_poster %}controls data-fixed-source preload="metadata" poster="{{ research.video_poster | relative_url }}"{% endif %}>
         <source src="{{ site.baseurl }}{{ research.local_video }}" type="video/mp4">
       </video>
     </div>
@@ -51,7 +51,7 @@
     {% endif %}
     <div class="d-flex flex-justify-between flex-items-start mb-1">
       <p class="f4 text-light ws-normal mb-1">
-        {{ research.authors }}
+        {{ research.authors | escape | replace: "Peiqi Liu", "<strong>Peiqi Liu</strong>" }}
       </p>
     </div>
     <div class="BtnGroup d-block mb-1">
@@ -59,9 +59,9 @@
         aria-expanded="false" aria-controls="toggle-abstract-{{ forloop.index }}"
         onclick="toggle_visibility('{{ forloop.index }}')">Expand</button>
       {% if research.link_placeholders %}
-      <button class="BtnGroup-item btn-outline btn" type="button" disabled>Paper</button>
-      <button class="BtnGroup-item btn-outline btn" type="button" disabled>Code</button>
-      <button class="BtnGroup-item btn-outline btn" type="button" disabled>Project Site</button>
+      <button class="BtnGroup-item btn-outline btn" type="button">Paper</button>
+      <button class="BtnGroup-item btn-outline btn" type="button">Code</button>
+      <button class="BtnGroup-item btn-outline btn" type="button">Project Site</button>
       {% endif %}
       {% if research.paper_url %}
       <a class="BtnGroup-item  btn-outline btn text-light" href="{{ research.paper_url }}" role="button"

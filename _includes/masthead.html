@@ -17,9 +17,9 @@
 {% if include.metadata %}
 <div class="f3-light mb-6" id="metadata">
   <div class="{{ metadata_styles }} {% if site.style == 'dark' %}text-white{% endif %}">
-    {% octicon mail height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:Home %}
-    <a href="#" {% if site.style=='dark' %}class="text-white" {% endif %}>
-      <kbd>pl2285 at nyu.edu</kbd>
+    {% octicon mail height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:Email %}
+    <a href="mailto:peiqil2@andrew.cmu.edu" {% if site.style=='dark' %}class="text-white" {% endif %}>
+      <kbd>peiqil2@andrew.cmu.edu</kbd>
     </a>
   </div>
   <div class="{{ metadata_styles }} {% if site.style == 'dark' %}text-white{% endif %}">
@@ -31,7 +31,7 @@
   <div class="{{ metadata_styles }} {% if site.style == 'dark' %}text-white{% endif %} hide-in-portrait">
     {% octicon note height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:Writings %}
     <a href="/assets/files/Peiqi_Liu_s_CV.pdf" {% if site.style=='dark' %}class="text-white" {% endif %}>
-      Curriculam Vitae
+      Curriculum Vitae
     </a>
   </div>
   <div class="{{ metadata_styles }} {% if site.style == 'dark' %}text-white{% endif %}">
@@ -64,14 +64,6 @@
     {% octicon mark-github height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:GitHub %}
     <a href="https://github.com/{{ user.login }}" {% if site.style=='dark' %}class="text-white" {% endif %}>
       @{{ user.login }}
-    </a>
-  </div>
-  {% endif %}
-  {% if user.email %}
-  <div class="{{ metadata_styles }}">
-    {% octicon mail height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:email %}
-    <a href="mailto:{{ user.email }}" {% if site.style=='dark' %}class="text-white" {% endif %}>
-      {{ user.email }}
     </a>
   </div>
   {% endif %}
