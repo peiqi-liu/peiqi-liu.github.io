@@ -41,9 +41,6 @@
       {% endfor %}
     </div>
     {% endif %}
-    {% if research.award_venue %}
-    <div class="text-gray mb-1 f4-light text-italic">{{ research.venue }}</div>
-    {% endif %}
     {% if research.venue %}
     {% if research.highlight %}<span class="text-red mb-2 f4-light text-italic"><strong>{{ research.highlight
         }}</strong>
@@ -51,6 +48,9 @@
     endif
     %}
     <span class="text-gray mb-2 f4-light text-italic">{{ research.award_venue | default: research.venue }}</span>
+    {% endif %}
+    {% if research.award_venue %}
+    <div class="text-gray mb-1 f4-light text-italic">{{ research.venue }}</div>
     {% endif %}
     <div class="d-flex flex-justify-between flex-items-start mb-1">
       <p class="f4 text-light ws-normal mb-1">
