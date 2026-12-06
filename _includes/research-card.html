@@ -10,7 +10,7 @@
     {% endif %}
     {% if research.local_video %}
     <div>
-      <video muted autoplay loop playsinline width="100%">
+      <video muted loop playsinline width="100%" {% if research.play_on_expand %}data-play-on-expand preload="none" poster="{{ research.video_poster | relative_url }}"{% else %}autoplay{% endif %}>
         <source src="{{ site.baseurl }}{{ research.local_video }}" type="video/mp4">
       </video>
     </div>
@@ -24,10 +24,13 @@
   <div class="col-sm-12 col-md-12 col-lg-8 pl-lg-3" id="text-block-{{ forloop.index }}">
     <div class="d-flex flex-justify-between flex-items-start mb-1">
       <h1 class="f3 text-bold mb-1">
-        <a href={% if research.show_blog_link %}"{{ site.baseurl }}{{ research.url }}"{% else %}"{{ research.paper_url
-          }}"{% endif %}>
-          {{ research.title }}
-        </a>
+        {% if research.show_blog_link %}
+        <a href="{{ site.baseurl }}{{ research.url }}">{{ research.title }}</a>
+        {% elsif research.paper_url %}
+        <a href="{{ research.paper_url }}">{{ research.title }}</a>
+        {% else %}
+        {{ research.title }}
+        {% endif %}
       </h1>
     </div>
     {% if research.pills %}
@@ -52,8 +55,14 @@
       </p>
     </div>
     <div class="BtnGroup d-block mb-1">
-      <button class="BtnGroup-item btn-outline btn" type="button"
+      <button class="BtnGroup-item btn-outline btn" type="button" id="expand-{{ forloop.index }}"
+        aria-expanded="false" aria-controls="toggle-abstract-{{ forloop.index }}"
         onclick="toggle_visibility('{{ forloop.index }}')">Expand</button>
+      {% if research.link_placeholders %}
+      <button class="BtnGroup-item btn-outline btn" type="button" disabled>Paper</button>
+      <button class="BtnGroup-item btn-outline btn" type="button" disabled>Code</button>
+      <button class="BtnGroup-item btn-outline btn" type="button" disabled>Project Site</button>
+      {% endif %}
       {% if research.paper_url %}
       <a class="BtnGroup-item  btn-outline btn text-light" href="{{ research.paper_url }}" role="button"
         target="_blank">Paper</a>
@@ -68,9 +77,7 @@
       {% endif %}
     </div>
     <div hidden class="lh-default mb-1 ws-normal f4" id="toggle-abstract-{{ forloop.index }}">
-      <p>
-        {{ research.content }}
-      </p>
+      {{ research.content }}
     </div>
   </div>
 </div>

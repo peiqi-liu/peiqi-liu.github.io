@@ -8,31 +8,32 @@
         var idName = "toggle-abstract-" + id;
         var e = document.getElementById(idName);
         e.hidden = !e.hidden;
+        var expanded = !e.hidden;
+        var button = document.getElementById("expand-" + id);
+        button.setAttribute("aria-expanded", String(expanded));
 
         var heroName = "video-" + id;
         var hero = document.getElementById(heroName);
         var video = hero.getElementsByTagName("video")[0];
         var videoSource = hero.getElementsByTagName("source")[0];
-        if (hero.classList.contains("col-lg-4")) {
-            hero.classList.remove("col-lg-4");
-            hero.classList.add("col-lg-12");
-            videoSource.src = videoSource.src.replace(".mp4", "_large.mp4");
-        } else {
-            hero.classList.remove("col-lg-12");
-            hero.classList.add("col-lg-4");
-            videoSource.src = videoSource.src.replace("_large.mp4", ".mp4");
-        }
-        video.load();
-        video.play();
+        var textBlock = document.getElementById("text-block-" + id);
+        hero.classList.toggle("col-lg-4", !expanded);
+        hero.classList.toggle("col-lg-12", expanded);
+        textBlock.classList.toggle("col-lg-8", !expanded);
+        textBlock.classList.toggle("col-lg-12", expanded);
 
-        var textName = "text-block-" + id;
-        var text = document.getElementById(textName);
-        if (text.classList.contains("col-lg-8")) {
-            text.classList.remove("col-lg-8");
-            text.classList.add("col-lg-12");
+        if (video.hasAttribute("data-play-on-expand")) {
+            if (expanded) {
+                video.play().catch(function () {});
+            } else {
+                video.pause();
+            }
         } else {
-            text.classList.remove("col-lg-12");
-            text.classList.add("col-lg-8");
+            videoSource.src = expanded
+                ? videoSource.src.replace(".mp4", "_large.mp4")
+                : videoSource.src.replace("_large.mp4", ".mp4");
+            video.load();
+            video.play();
         }
     }
 
@@ -42,20 +43,10 @@
     }
 </script>
 <div class="d-sm-flex flex-wrap gutter-condensed mb-4">
-    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-1">
-        <section class="border border-gray-light bg-white text-gray-dark rounded-1 p-3 text-left" aria-labelledby="door3-title">
-            <h3 id="door3-title" class="f3 text-bold mb-2">Door3</h3>
-            <video controls playsinline preload="metadata" width="640"
-                style="display: block; max-width: 100%; height: auto;" aria-labelledby="door3-title">
-                <source src="{{ '/assets/videos/door3-3-2.mp4' | relative_url }}" type="video/mp4">
-                <a href="{{ '/assets/videos/door3-3-2.mp4' | relative_url }}">Download the Door3 demo</a>.
-            </video>
-        </section>
-    </div>
     {% for research in site.categories.research limit: 12 %}
     {% if research.show_card %}
     <!--     {{ forloop.index }} -->
-    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-1">
+    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mb-1"{% if research.card_id %} id="{{ research.card_id }}"{% endif %}>
         {% include research-card.html %}
     </div>
     {% endif %}
